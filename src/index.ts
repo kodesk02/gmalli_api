@@ -8,6 +8,7 @@ import { productRoutes } from "./routes/products";
 import { toErrorResponse } from "./utils/errors";
 import multipart from "@fastify/multipart";
 import { uploadRoutes } from "./routes/uploads";
+import { orderRoutes } from "./routes/orders";
 
 const app = Fastify({
   trustProxy: true, 
@@ -43,6 +44,7 @@ app.register(
     admin.register(meRoutes);
     admin.register(productRoutes);
     admin.register(uploadRoutes);
+    admin.register(orderRoutes);
   },
   { prefix: "/admin" }
 );
